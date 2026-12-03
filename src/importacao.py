@@ -21,6 +21,13 @@ def importar_arquivo(caminho_arquivo):
 
     #verifica o arquivo, levanta um erro se nao for CSV ou EXCEL
     extensao = caminho_arquivo.suffix.lower()
+    
+    if extensao not in [".csv", ".xlsx"]:
+        raise ValueError(
+            f"O arquivo {caminho_arquivo} não é CSV nem EXCEL. "
+            "Forneça um arquivo válido com a extensão .csv ou .xlsx."
+        )
+    
     try: 
         if extensao == ".csv":
             return pd.read_csv(caminho_arquivo, sep=";")
@@ -28,13 +35,6 @@ def importar_arquivo(caminho_arquivo):
     
         elif extensao == ".xlsx":
             return pd.read_excel(caminho_arquivo)
-
-        else:
-            raise ValueError(
-                f"O arquivo {caminho_arquivo} não é CSV nem EXCEL."
-                "Forneça um arquivo válido com a extensão .csv ou .xlsx."
-            )
-        #raise é usado para levantar uma exceção, nesse caso ValueError, que é uma exceção que aparece quando o valor passado para uma função não é válido
 
     
     #(pd.errors.ParserError, OSError, ValueError) as erro: 
